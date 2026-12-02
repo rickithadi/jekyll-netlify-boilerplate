@@ -1,10 +1,10 @@
 ---
 layout: default
 title: About
-meta_description: Learn about Hadi Rickit, AI-enhanced cybersecurity consultant & software engineer in Melbourne. Expert in security audits, penetration testing, AI-powered security workflows, and secure software architecture. Serving clients worldwide.
+meta_description: Learn about Hadi Rickit, a software engineer and security specialist in Melbourne. Security audits, penetration testing, and secure architecture. Also runs 9line.
 permalink: /about
 section: about
-intro_paragraph: Software engineer and security architect based in Melbourne. I specialize in building **resilient systems** where security isn't an afterthought — it's foundational to how things work.
+intro_paragraph: Software engineer and security specialist based in Melbourne. I build **resilient systems** with security designed in from the start.
 ---
 
 <section class="hero">
@@ -13,7 +13,7 @@ intro_paragraph: Software engineer and security architect based in Melbourne. I 
       <div class="hero-greeting">About</div>
       <h1 class="hero-title">I build software and break things</h1>
       <div class="hero-subtitle">
-        <p>A software engineer in Melbourne who spends time understanding how systems fail, then building them not to. Security isn't something I tack on at the end — it's how I think about problems from the start.</p>
+        <p>A software engineer in Melbourne who spends time understanding how systems fail, then building them not to. I think about security from the start, before anything gets built.</p>
       </div>
     </div>
   </div>
@@ -26,11 +26,11 @@ intro_paragraph: Software engineer and security architect based in Melbourne. I 
 
 <div class="markdown-content" markdown="1">
 
-I write code in **JavaScript** and **Python**, mostly for web applications and am comfortable across the stack. Sometimes I help teams figure out why their applications *break*, or more importantly, how someone might **break them on purpose**.
+I write code in **JavaScript** and **Python**, and am comfortable across the stack. Sometimes I help teams figure out why their applications *break* — or how someone might **break them on purpose**.
 
-**Secure software is not a given** — *penetration testing*, *code reviews*, helping teams understand what they're actually shipping. It's less glamorous than people think. Mostly it's reading documentation and trying things that **shouldn't work**.
+Secure software doesn't happen by accident. It takes *penetration testing*, *code reviews*, and helping teams understand what they're actually shipping — five years of it now, with a Master's in Cybersecurity from UNSW ADFA. It's less glamorous than people think. Mostly it's reading documentation and trying things that **shouldn't work**. The goal was never to embarrass anyone — it's to find the hole before someone with worse intentions does.
 
-When I'm not working, I surf, play mediocre golf and think deep.
+When I'm not working, I [surf](https://canhadi.surf), play mediocre golf, and think deep.
 
 </div>
     </div>
@@ -46,9 +46,9 @@ When I'm not working, I surf, play mediocre golf and think deep.
 
 I choose tools based on what **solves the problem**, not what's *fashionable*. Most security issues come from teams rushing to ship without understanding what they're **actually building**.
 
-Good security feels **invisible**. It's about building systems that *fail gracefully* and protect people's data without making everything painful to use. Privacy should be a **default**, not a *luxury feature*.
+Good security feels **invisible**. It's about building systems that *fail gracefully* and protect people's data without making everything painful to use. Privacy should be the **default**, not something you pay extra for.
 
-**Privacy is a human right**. Your data matters, and the *ethics* (and implementation) around how it's collected, stored, and used drive everything I do. The internet can be a dangerous place, and I believe deeply in building technology that **enhances rather than detracts** from human dignity.
+The ethics of how data gets collected, stored, and used drive everything I do.
 
 </div>
     </div>
@@ -62,9 +62,11 @@ Good security feels **invisible**. It's about building systems that *fail gracef
 
 <div class="markdown-content" markdown="1">
 
-I work with teams who care about building technology that **doesn't exploit people**. If you need someone to review your security, find the problems *before your users do*, or just want a second opinion on your architecture, I'm happy to help.
+I run [Gallifrey Consulting](https://www.gallifrey.consulting/), an independent security practice — code review, penetration testing, architecture discussion. I work with teams who care about building technology that **doesn't exploit people**. If you need someone to review your security, find the problems *before your users do*, or just want a second opinion on your architecture — that's what Gallifrey does.
 
-Most projects involve some combination of *code review*, *penetration testing*, and *architecture discussion*. I prefer working with teams who want to understand **why** something is a problem, not just *how* to fix it.
+I prefer working with teams who want to understand **why** something is a problem, not just *how* to fix it.
+
+Outside of security work, I run [9line](https://9line.dev) — we handle digital presence for businesses.
 
 </div>
 

@@ -15,7 +15,7 @@
         <h3 class="insight-card__title">
           <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
         </h3>
-        <p class="insight-card__excerpt">{{ post.excerpt | strip_html | truncatewords: 26 }}</p>
+        <p class="insight-card__excerpt">{% if post.intro_paragraph %}{{ post.intro_paragraph | markdownify | strip_html | truncatewords: 26 }}{% else %}{{ post.excerpt | strip_html | truncatewords: 26 }}{% endif %}</p>
         <a href="{{ post.url | relative_url }}" class="insight-card__cta" aria-label="Read {{ post.title }}">
           Read article
           <span aria-hidden="true">→</span>

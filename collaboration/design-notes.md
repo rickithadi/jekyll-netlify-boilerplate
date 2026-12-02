@@ -1,5 +1,7 @@
 # Design & Theme Notes - JSMAW Framework
 
+> **Stale — not current guidance.** Several recommendations below (gradient cards, border-left accents, animated counters) were later identified as AI-template anti-patterns and removed from the live site (see `/critique` findings). Current design principles live in `.impeccable.md`.
+
 ## Overview
 This file contains design observations and recommendations from the Design Agent.
 

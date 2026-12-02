@@ -65,21 +65,13 @@
   text-rendering: optimizeLegibility;
   margin: $space-sm 0 $space-lg 0;
   text-shadow: 0 2px 30px rgba(0, 0, 0, 0.03);
-  
-  @media (prefers-reduced-motion: no-preference) {
-    animation: heroReveal 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    transform: translateY(30px) scale(0.95);
-    opacity: 0;
-    animation-delay: 0.2s;
-  }
-  
-  // Waving hand animation
+  // Reveal animation lives on ".hero .hero-text h1" (higher specificity, always wins here)
 }
 
 // Hero greeting - Small, subtle introduction
 .hero-greeting {
   font-weight: 500;
-  color: $earth-coral;
+  color: $earth-coral-text;
   letter-spacing: -0.01em;
   margin-bottom: $space-md;
   font-family: $font-primary;
@@ -120,30 +112,11 @@
     animation-delay: 0.4s;
   }
   
-  // Subtle underline decoration for emphasized text
-  strong {
-    position: relative;
-    
-    &::after {
-      content: '';
-      position: absolute;
-      bottom: -2px;
-      left: 0;
-      width: 100%;
-      height: 2px;
-      background: linear-gradient(90deg, $earth-coral, transparent);
-      opacity: 0.4;
-      transform: scaleX(0);
-      animation: underlineGrow 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      animation-delay: 1.2s;
-      transform-origin: left;
-    }
-  }
-  
   p {
     margin: 0;
   }
-  
+
+  // Emphasis by weight/color only — no underline, so it never reads as a link
   strong {
     color: $text-primary;
     font-weight: 500;
@@ -207,17 +180,6 @@
   from {
     opacity: 0;
     transform: translateY(15px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes navFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
   }
   to {
     opacity: 1;
@@ -340,11 +302,6 @@ p {
   right: 0;
   z-index: 1001;
   transition: all var(--transition-fast);
-  
-  // Fade-in animation on page load
-  opacity: 0;
-  transform: translateY(-10px);
-  animation: navFadeIn 0.8s ease-out 0.2s forwards;
 
   &--open {
     background: $background-primary;
@@ -530,26 +487,26 @@ p {
         
         &:hover {
           background: rgba(230, 228, 223, 0.1);
-          color: $earth-coral;
+          color: $earth-coral-text;
         }
       }
 
       &:hover {
         @media (min-width: 64.01rem) {
-          color: $earth-coral;
+          color: $earth-coral-text;
           background: $accent-subtle;
         }
       }
 
       &.active {
         @media (min-width: 64.01rem) {
-          color: $earth-coral;
+          color: $earth-coral-text;
           background: $accent-subtle;
         }
         
         @media (max-width: $breakpoint-md) {
           background: rgba(248, 145, 124, 0.1) !important;
-          color: $earth-coral !important;
+          color: $earth-coral-text !important;
           font-weight: 500;
           border-left: 3px solid $earth-coral;
         }
@@ -645,7 +602,7 @@ body[data-page="post"] main {
     max-width: none;
 
     @media (max-width: $breakpoint-md) {
-      order: 2; // Text comes after avatar on mobile
+      order: 1; // Headline/value prop first on mobile, so cold visitors see it immediately
       text-align: center; // Center all text content on mobile
       display: flex;
       flex-direction: column;
@@ -732,7 +689,7 @@ body[data-page="post"] main {
       // Highlight key phrases
       .highlight {
         font-weight: $font-weight-medium;
-        color: $earth-coral;
+        color: $earth-coral-text;
         position: relative;
         
         &::after {
@@ -763,7 +720,7 @@ body[data-page="post"] main {
     min-height: 50vh;
 
     @media (max-width: $breakpoint-md) {
-      order: 1; // Avatar first on mobile
+      order: 2; // Avatar follows the headline on mobile
       min-height: auto;
     }
 
@@ -799,43 +756,6 @@ body[data-page="post"] main {
       @media (max-width: $breakpoint-sm) {
         width: clamp(10rem, 30vw, 16rem);
         height: clamp(10rem, 30vw, 16rem);
-      }
-    }
-    
-    .hero-social {
-      display: flex;
-      justify-content: center;
-      gap: $space-md;
-      
-      a {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 44px;
-        height: 44px;
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.9);
-        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-        
-        &:hover {
-          background: $earth-coral;
-          transform: translateY(-2px);
-          box-shadow: 0 6px 20px rgba(184, 118, 94, 0.3);
-          
-          svg {
-            opacity: 1;
-            color: white;
-          }
-        }
-        
-        svg {
-          width: 16px;
-          height: 16px;
-          opacity: 0.6;
-          transition: all var(--transition-base);
-          color: #333;
-        }
       }
     }
   }
@@ -926,7 +846,72 @@ body[data-page="post"] main {
         font-weight: $font-weight-medium;
       }
     }
-    
+
+    .post-toc {
+      margin-bottom: $space-xl;
+
+      &[hidden] {
+        display: none;
+      }
+    }
+
+    .post-toc-details {
+      border: 1px solid $border-light;
+      border-radius: 8px;
+      padding: $space-md $space-lg;
+      background: $background-primary;
+
+      &[open] {
+        padding-bottom: $space-lg;
+      }
+    }
+
+    .post-toc-details summary {
+      cursor: pointer;
+      font-size: $font-size-small;
+      font-weight: $font-weight-medium;
+      color: $text-primary;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+
+      &:focus-visible {
+        outline: 2px solid $earth-coral-text;
+        outline-offset: 2px;
+      }
+    }
+
+    .post-toc-list {
+      list-style: none;
+      margin: $space-md 0 0 0;
+      padding: 0;
+      columns: 1;
+
+      @media (min-width: $breakpoint-sm) {
+        columns: 2;
+        column-gap: $space-xl;
+      }
+    }
+
+    .post-toc-item {
+      font-size: $font-size-small;
+      line-height: 1.5;
+      break-inside: avoid;
+
+      &--h3 {
+        padding-left: $space-md;
+      }
+
+      a {
+        color: $text-secondary;
+        text-decoration: none;
+
+        &:hover {
+          color: $earth-coral-text;
+          text-decoration: underline;
+        }
+      }
+    }
+
     .post-body {
       line-height: 1.7;
       font-size: clamp(1.6rem, 2vw, 1.8rem);
@@ -999,7 +984,7 @@ body[data-page="post"] main {
       
       // Links
       a {
-        color: $earth-coral;
+        color: $earth-coral-text;
         text-decoration: underline;
         text-decoration-thickness: 1px;
         text-underline-offset: 2px;
@@ -1063,7 +1048,7 @@ body[data-page="post"] main {
         word-wrap: break-word;
         
         &:hover {
-          color: $earth-coral;
+          color: $earth-coral-text;
         }
       }
     }
@@ -1092,28 +1077,12 @@ body[data-page="post"] main {
   line-height: 1.2;
   min-height: 48px; // Ensure consistent button height
   box-sizing: border-box;
-  
-  // Sophisticated backdrop
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-    transform: translateX(-100%);
-    transition: transform 0.6s ease;
-  }
 
   &:hover {
     transform: translateY(-1px); // More subtle lift for sophistication
-    box-shadow: 
+    box-shadow:
       0 4px 16px rgba(184, 118, 94, 0.08),
       0 2px 8px rgba(184, 118, 94, 0.04); // Subtler shadows
-    
-    &::before {
-      transform: translateX(100%); // Subtle shimmer effect
-    }
   }
 
   &:focus {
@@ -1137,15 +1106,15 @@ body[data-page="post"] main {
 
   // Primary Button - Sophisticated Earthy Premium
   &--primary {
-    background: $earth-coral;
+    background: $earth-coral-text;
     color: white !important;
-    border-color: $earth-coral;
+    border-color: $earth-coral-text;
     font-weight: 500;
     box-shadow: 0 2px 8px rgba(184, 118, 94, 0.15);
 
     &:hover {
-      background: color.adjust($earth-coral, $lightness: -5%);
-      border-color: color.adjust($earth-coral, $lightness: -5%);
+      background: color.adjust($earth-coral-text, $lightness: -5%);
+      border-color: color.adjust($earth-coral-text, $lightness: -5%);
       color: white !important;
       text-decoration: none;
       box-shadow: 
@@ -1174,7 +1143,7 @@ body[data-page="post"] main {
     &:hover {
       background: rgba(255, 255, 255, 1);
       border-color: $earth-coral;
-      color: $earth-coral !important;
+      color: $earth-coral-text !important;
       text-decoration: none;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08); // Subtler shadow
     }
@@ -1211,7 +1180,7 @@ body[data-page="post"] main {
     }
 
     &:hover {
-      color: $earth-coral;
+      color: $earth-coral-text;
       background: transparent;
       
       &::after {
@@ -1220,19 +1189,6 @@ body[data-page="post"] main {
     }
   }
   
-  // Sophisticated Tertiary Button
-  &--tertiary {
-    background: linear-gradient(135deg, $earth-sage 0%, #6b7763 100%);
-    color: white;
-    border-color: $earth-sage;
-    font-weight: 500;
-    
-    &:hover {
-      background: linear-gradient(135deg, #6b7763 0%, #5d6b5d 100%);
-      border-color: #6b7763;
-    }
-  }
-
   // Large Button - Premium Sizing
   &--large {
     padding: 1.8rem 3.6rem;
@@ -1424,7 +1380,7 @@ body[data-page="post"] main {
       // Enhanced highlight styling
       .highlight {
         font-weight: $font-weight-medium;
-        color: $earth-coral;
+        color: $earth-coral-text;
         position: relative;
         
         &::after {
@@ -1536,11 +1492,6 @@ body[data-page="post"] main {
     letter-spacing: -0.01em; // Tight kerning
   }
   
-  // Blog page specific styling - use accent color
-  .section--beige & .section-intro {
-    color: $earth-coral;
-    font-weight: 500;
-  }
 }
 
 // Grid System
@@ -1785,7 +1736,7 @@ body[data-page="post"] main {
   left: 1rem;
   z-index: 10000;
   padding: 1rem 1.5rem;
-  background: $earth-coral;
+  background: $earth-coral-text;
   color: white;
   font-weight: $font-weight-medium;
   text-decoration: none;
@@ -1817,29 +1768,6 @@ body[data-page="post"] main {
   }
 }
 
-// Compact Work Cards - Modern Card Layout
-.work-grid--compact {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: $space-xl;
-  margin-top: $space-xl;
-
-  @media (min-width: $breakpoint-lg) {
-    grid-template-columns: repeat(3, 1fr); // Force 3 columns on desktop
-    gap: $space-2xl; // More spacing for luxurious look
-  }
-
-  @media (max-width: $breakpoint-md) {
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: $space-md;
-  }
-
-  @media (max-width: $breakpoint-sm) {
-    grid-template-columns: 1fr;
-    gap: $space-md;
-  }
-}
-
 // Insight list layout intentionally differs from card grid
 .insights-list {
   display: grid;
@@ -1856,16 +1784,16 @@ body[data-page="post"] main {
 .insight-card {
   background: $background-primary;
   border: 1px solid $border-light;
-  border-left: 4px solid $earth-coral;
   border-radius: 12px;
   padding: $space-lg;
   display: flex;
   flex-direction: column;
   gap: $space-sm;
   min-height: 100%;
-  transition: transform var(--transition-base), box-shadow var(--transition-base);
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
 
   &:hover {
+    border-color: $border-medium;
     transform: translateY(-4px);
     box-shadow: var(--shadow-md);
   }
@@ -1891,7 +1819,7 @@ body[data-page="post"] main {
       transition: color var(--transition-fast);
 
       &:hover {
-        color: $earth-coral;
+        color: $earth-coral-text;
       }
     }
   }
@@ -1907,7 +1835,7 @@ body[data-page="post"] main {
     margin-top: auto;
     font-size: $font-size-small;
     font-weight: $font-weight-medium;
-    color: $earth-coral;
+    color: $earth-coral-text;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
@@ -1920,136 +1848,6 @@ body[data-page="post"] main {
     &:hover span {
       transform: translateX(4px);
     }
-  }
-}
-
-.work-card {
-  position: relative;
-  background: $background-primary;
-  border: 1px solid $border-light;
-  border-radius: 8px;
-  padding: $space-lg; // Comfortable card padding (24px)
-  transition: all var(--transition-base);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  
-  &:hover {
-    border-color: $border-medium;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
-    
-    .work-card-link::after {
-      opacity: 1;
-    }
-  }
-  
-  .work-card-header {
-    display: flex;
-    justify-content: flex-end;
-    margin-bottom: $space-md;
-  }
-  
-  .work-card-content {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-  }
-  
-  .work-card-icon {
-    font-size: 3rem;
-    margin-bottom: $space-md;
-    display: block;
-    opacity: 0.8;
-  }
-  
-  .work-card-title {
-    font-family: $font-primary;
-    font-size: clamp(1.8rem, 2.5vw, 2.2rem); // Fluid typography like boring.industries
-    font-weight: 500; // Medium weight
-    color: $text-primary;
-    margin-bottom: $space-sm;
-    line-height: 1.25; // Tighter line height
-    letter-spacing: -0.025em; // Tighter kerning for sophistication
-  }
-  
-  .work-card-description {
-    font-size: clamp(1.4rem, 1.8vw, 1.6rem); // Fluid scaling
-    color: $text-secondary;
-    line-height: 1.3; // Ultra-tight line height for boring.industries aesthetic
-    margin-bottom: $space-lg;
-    letter-spacing: -0.015em; // Refined kerning
-    font-weight: 400;
-    flex-grow: 1;
-  }
-  
-  .work-card-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: auto;
-    
-    .work-type {
-      font-size: $font-size-xs;
-      color: $text-tertiary;
-      font-weight: $font-weight-medium;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-    }
-    
-    .work-year {
-      font-size: $font-size-xs;
-      color: $text-quaternary;
-      font-weight: $font-weight-medium;
-    }
-  }
-  
-  .work-card-link {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 3;
-    
-    &::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: linear-gradient(135deg, rgba(184, 118, 94, 0.02) 0%, rgba(184, 118, 94, 0.04) 100%);
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-  }
-}
-
-.work-status {
-  font-size: $font-size-xs;
-  font-weight: $font-weight-medium;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  padding: 0.3rem 0.8rem;
-  border-radius: 12px;
-  
-  &--active {
-    background: rgba(76, 175, 80, 0.1);
-    color: #4CAF50;
-  }
-  
-  &--live {
-    background: rgba(184, 118, 94, 0.1);
-    color: $earth-coral;
-  }
-  
-  &--delivered {
-    background: rgba(122, 132, 113, 0.1);
-    color: $earth-sage;
   }
 }
 
@@ -2091,12 +1889,12 @@ body[data-page="post"] main {
 
   &:hover {
     border-color: $earth-coral;
-    color: $earth-coral;
+    color: $earth-coral-text;
   }
 
   &--active {
-    background: $earth-coral;
-    border-color: $earth-coral;
+    background: $earth-coral-text;
+    border-color: $earth-coral-text;
     color: $text-inverse;
   }
 }
@@ -2108,7 +1906,7 @@ body[data-page="post"] main {
   padding: 0.6rem 1.4rem;
   font-size: $font-size-small;
   font-weight: $font-weight-medium;
-  color: $earth-coral;
+  color: $earth-coral-text;
   text-decoration: none;
   border: 1px solid $earth-coral;
   border-radius: 2rem;
@@ -2120,7 +1918,7 @@ body[data-page="post"] main {
   }
 
   &:hover {
-    background: $earth-coral;
+    background: $earth-coral-text;
     color: $text-inverse;
   }
 }
@@ -2216,14 +2014,10 @@ body[data-page="post"] main {
   font-weight: $font-weight-regular;
 }
 
-.about-final-section {
-  padding-bottom: $space-5xl; // 8rem equivalent but using design system
-}
-
 .about-cta-links {
   justify-content: center;
   margin-top: $space-sm; // Reduced margin to move buttons up
-  margin-bottom: $space-4xl; // Added more space below buttons
+  margin-bottom: $space-lg; // Breathing room without a dead zone before the footer
 }
 
 // About page specific responsive adjustments
@@ -2242,74 +2036,48 @@ body[data-page="about"] {
   }
 }
 
-// Contact Page Service Grid
-.service-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: $space-lg;
+// Contact Page Services — editorial list, not a card grid
+.services-list {
   margin: $space-2xl 0;
-  
+  text-align: left;
+}
+
+.services-list__item {
+  display: flex;
+  align-items: baseline;
+  gap: $space-lg;
+  padding: $space-md 0;
+  border-bottom: 1px solid $border-light;
+
+  &:first-child {
+    border-top: 1px solid $border-light;
+  }
+
   @media (max-width: $breakpoint-sm) {
-    grid-template-columns: 1fr;
-    gap: $space-md;
-    margin: $space-xl 0;
+    flex-direction: column;
+    gap: 0.4rem;
   }
-}
 
-.service-item {
-  display: flex;
-  align-items: flex-start;
-  gap: $space-md;
-  padding: $space-lg;
-  background: linear-gradient(135deg, rgba(184, 118, 94, 0.02) 0%, rgba(255, 255, 255, 0.7) 100%);
-  border: 1px solid rgba(184, 118, 94, 0.06);
-  border-radius: 10px;
-  transition: all var(--transition-base);
-  
-  &:hover {
-    background: linear-gradient(135deg, rgba(184, 118, 94, 0.05) 0%, rgba(255, 255, 255, 0.9) 100%);
-    border-color: rgba(184, 118, 94, 0.12);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(184, 118, 94, 0.08);
-  }
-}
-
-.service-icon {
-  color: $earth-coral;
-  min-width: 2.8rem;
-  height: 2.8rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, rgba(184, 118, 94, 0.08) 0%, rgba(255, 255, 255, 0.8) 100%);
-  border-radius: 6px;
-  border: 1px solid rgba(184, 118, 94, 0.1);
-  transition: all var(--transition-base);
-
-  svg {
-    width: 1.8rem;
-    height: 1.8rem;
-  }
-}
-
-.service-content {
-  flex: 1;
-  
-  strong {
-    display: block;
-    font-size: 1.5rem;
+  dt {
+    flex: 0 0 auto;
+    width: 19rem;
+    font-family: $font-display;
+    font-size: 1.7rem;
     font-weight: $font-weight-medium;
     color: $text-primary;
-    margin-bottom: 0.4rem;
     letter-spacing: -0.01em;
+
+    @media (max-width: $breakpoint-sm) {
+      width: auto;
+    }
   }
-  
-  span {
-    display: block;
+
+  dd {
+    flex: 1;
+    margin: 0;
     font-size: $font-size-small;
     color: $text-tertiary;
-    line-height: 1.4;
-    letter-spacing: 0.002em;
+    line-height: 1.5;
   }
 }
 
@@ -2331,6 +2099,15 @@ body[data-page="contact"] {
 
   .hero-links {
     justify-content: center;
+  }
+
+  // Short hero content has no avatar to fill the viewport with — don't reserve
+  // a full screen for 2-3 lines of text and strand the real content below the fold.
+  @media (max-width: $breakpoint-md) {
+    .hero {
+      min-height: auto;
+      padding: $space-3xl 0 $space-2xl;
+    }
   }
 }
 
@@ -2361,7 +2138,7 @@ body[data-page="contact"] {
   margin-top: $space-xl;
   
   strong {
-    color: $earth-coral;
+    color: $earth-coral-text;
     font-weight: $font-weight-medium;
   }
 }

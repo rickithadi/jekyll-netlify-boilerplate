@@ -6,11 +6,6 @@ meta_description: A technical walkthrough of web application security testing
 author: hadi_rickit
 date: 2025-11-17 09:25:30
 intro_paragraph: >-
-  
-
-  ## Executive Summary
-
-
   Every penetration test tells a story—not just about vulnerabilities, but about how security assumptions fail in production environments. This case study examines a recent engagement with a mid-sized financial services platform (anonymized as "FinTech Co"), walking through the complete methodology from initial reconnaissance to final remediation.
 ---
 **Key Findings Overview:**

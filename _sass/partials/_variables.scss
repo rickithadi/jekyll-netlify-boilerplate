@@ -1,6 +1,9 @@
+@use "sass:color";
+
 // Sophisticated Earthy Color System with Anthropic's Friendly Touch
 // Grounded, capable, yet approachable palette blending earth tones with warm corals
 $earth-coral: #b8765e; // Primary earthy coral - Anthropic's warmth grounded
+$earth-coral-text: color.adjust($earth-coral, $lightness: -15%); // AA-compliant coral (≥4.5:1 on light backgrounds) for text/button foreground use
 $earth-sage: #7a8471; // Secondary sage green - sophisticated and natural
 $earth-stone: #9b9088; // Tertiary stone gray - warm and neutral
 $earth-clay: #a67c6a; // Clay brown accent - earthy depth

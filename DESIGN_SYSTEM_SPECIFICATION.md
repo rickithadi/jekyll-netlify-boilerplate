@@ -1,5 +1,7 @@
 # Hadi Rickit Portfolio - Design System Specification
 
+> **Stale — superseded.** The color values, fonts, and components below (e.g. `clay-orange #D9654A`) no longer match the live implementation. The current source of truth is `.impeccable.md` (design context/principles) and `_sass/partials/_variables.scss` (actual tokens: `earth-coral #B8765E`, Playfair Display + Space Grotesk). Kept for historical reference only.
+
 _Professional • Competent • Muted • Friendly • Experienced_
 
 ## Table of Contents

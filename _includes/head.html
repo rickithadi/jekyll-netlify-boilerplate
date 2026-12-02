@@ -183,10 +183,6 @@
       "Software Architecture Consulting",
       "Web Development",
       "Cybersecurity Consulting"
-    ],
-    "award": [
-      "15+ Successful Security Audits",
-      "100% Client Satisfaction Rate"
     ]
   }
   </script>
@@ -241,5 +237,10 @@
   {% if page.section == 'contact' %}
   <!-- Contact form handling -->
   <script src="{{ '/assets/js/contact-form.js' | relative_url }}" defer></script>
+  {% endif %}
+
+  {% if page.section == 'post' %}
+  <!-- Blog post table of contents -->
+  <script src="{{ '/assets/js/post-toc.js' | relative_url }}" defer></script>
   {% endif %}
 </head>
