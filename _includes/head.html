@@ -16,9 +16,6 @@
   <meta http-equiv="X-XSS-Protection" content="1; mode=block">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
-  <!-- Jekyll SEO Tag -->
-  {% seo %}
-
   <!-- SEO Meta Tags -->
   {% if page.section == "home" %}
   <title>{{ site.title }}</title>
@@ -186,6 +183,32 @@
     ]
   }
   </script>
+
+  {% if page.layout == 'post' %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "{{ site.url }}{{ page.url }}"
+    },
+    "headline": {{ page.title | jsonify }},
+    "description": {% if page.meta_description %}{{ page.meta_description | jsonify }}{% else %}{{ site.description | jsonify }}{% endif %},
+    "author": {
+      "@type": "Person",
+      "name": {{ site.author | jsonify }}
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": {{ site.title | jsonify }},
+      "url": "{{ site.url }}"
+    },
+    "datePublished": "{{ page.date | date_to_xmlschema }}",
+    "image": "{% if page.featured_image %}{{ site.url }}{{ page.featured_image }}{% else %}{{ site.url }}/assets/img/uploads/avatar.jpg{% endif %}"
+  }
+  </script>
+  {% endif %}
 
   <!-- Resource Hints for Performance -->
   <link rel="dns-prefetch" href="//fonts.googleapis.com">

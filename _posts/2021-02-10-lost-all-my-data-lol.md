@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Lost all my data, a lesson learnt using hosted database solutions
-meta_description: please check your emails and don't be like me
+meta_description: "Losing a whole site to a hosted database failure taught me to back up properly. Check your emails — and don't make the same mistake."
 author: hadi_rickit
 date: 2021-02-10 13:06:12
 intro_paragraph: As you might have noticed I have a new site. There a a few

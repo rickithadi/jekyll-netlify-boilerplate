@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Case Study on Vastaamo Data Breach   "
-meta_description: An essay on the Vastaamo data breach.
+title: "Case Study on Vastaamo Data Breach"
+meta_description: "What Finland's largest data breach — the Vastaamo psychotherapy records leak — teaches about protecting sensitive healthcare data."
 author: hadi_rickit
 date: 2024-11-17 11:25:05
 intro_paragraph: The Vastaamo data breach was Finland’s largest data breach to
