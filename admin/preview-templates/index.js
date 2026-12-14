@@ -2,8 +2,8 @@ import Post from "/admin/preview-templates/post.js";
 import Page from "/admin/preview-templates/page.js";
 
 // Register the Post component as the preview for entries in the blog collection
-CMS.registerPreviewTemplate("blog", Post);
-CMS.registerPreviewTemplate("pages", Page);
+CMS.registerPreviewTemplate("post", Post);
+CMS.registerPreviewTemplate("page", Page);
 
 CMS.registerPreviewStyle("/assets/main.css");
 // Register any CSS file on the home page as a preview style

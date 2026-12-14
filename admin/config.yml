@@ -2,7 +2,8 @@
 # https://www.netlifycms.org/docs/configuration-options/
 
 backend:
-  name: git-gateway # Netlify’s Git Gateway connects to Git provider’s API
+  name: turbo-github
+  turbo_site_id: 1e366c9e-c5d8-47a2-9a57-9e6f56ac3d01
   branch: master # Branch to update (master by default)
 
 media_folder: "assets/img/uploads" # Folder where user uploaded files should go
