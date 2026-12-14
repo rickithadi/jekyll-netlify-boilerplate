@@ -1,6 +1,6 @@
 ---
 layout: post
-title: " Session Fixation and IDOR: A Two-Bug Case Study"
+title: "Session Fixation and IDOR: A Two-Bug Case Study"
 meta_description: " A session-fixation flaw that hijacked logged-in accounts
   without a password, and an IDOR that escalated to unauthenticated exposure of
   names, phones, and addresses — two classic web bugs, explained and fixed."
@@ -151,7 +151,7 @@ Fair is fair. Between July and October, something changed:
 
 So someone read *something*.
 
-One caveat, because precision matters: the core fix (rotating the session ID
+One caveat: the core fix (rotating the session ID
 at login) is only observable with an authenticated account, which I no longer
 had. The evidence above shows real remediation work; it doesn't prove the
 rotation fix shipped. That's exactly the kind of verification a vendor should
@@ -192,21 +192,14 @@ be able to confirm to a reporter in one sentence.
 - Send the first disclosure to *multiple* addresses on day one, not one.
 - Write the re-verification plan *before* the first email, so follow-ups ship
   with fresh data automatically.
-- Skip the temptation to sit on findings hoping for a bounty. There's no
-  market for SMB web bugs. The value is in the advisory, the process, and the
-  fix.
 
 ## Conclusion
 
-When the vendor finally replied, it turned out they had been working from my
-earlier messages all along. While I was drafting escalations, they were
-deploying fixes. My re-test confirmed both were closed: every unauthenticated
-request now redirects to login and ignores the `id` parameter, the confirmation
-and mobile pages covered too, and the session-rotation fix matched every signal
-I could observe from outside.
-
-Full credit to their team. Two classic web bugs, fixed overnight, with an
-invitation to re-verify. That's exactly how a vendor should respond.
+My re-test confirmed both were closed: every unauthenticated request now
+redirects to login and ignores the `id` parameter, the confirmation and mobile
+pages covered too, and the session-rotation fix matched every signal I could
+observe from outside. Two classic web bugs, fixed overnight, with an invitation
+to re-verify. That's exactly how a vendor should respond.
 
 ---
 
