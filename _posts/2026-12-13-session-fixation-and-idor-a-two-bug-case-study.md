@@ -192,9 +192,6 @@ be able to confirm to a reporter in one sentence.
 - Send the first disclosure to *multiple* addresses on day one, not one.
 - Write the re-verification plan *before* the first email, so follow-ups ship
   with fresh data automatically.
-- Skip the temptation to sit on findings hoping for a bounty. There's no
-  market for SMB web bugs. The value is in the advisory, the process, and the
-  fix.
 
 ## Conclusion
 
