@@ -215,10 +215,12 @@ $container-wide: 140rem; // 1400px - Hero sections
 $container-full: 160rem; // 1600px - Maximum width
 
 // Responsive Breakpoints - Design System
-$breakpoint-sm: 48rem; // 768px - Tablet
-$breakpoint-md: 64rem; // 1024px - Small desktop
-$breakpoint-lg: 80rem; // 1280px - Desktop
-$breakpoint-xl: 120rem; // 1920px - Large desktop
+// Named for the width they gate, not a relative t-shirt size, so a rule at
+// "max-width: $breakpoint-laptop" reads correctly: it also covers tablets and phones.
+$breakpoint-tablet: 48rem; // 768px - everything at or below tablet width
+$breakpoint-laptop: 64rem; // 1024px - everything at or below small-laptop width
+$breakpoint-desktop: 80rem; // 1280px - everything at or below desktop width
+$breakpoint-wide: 120rem; // 1920px - everything at or below large-desktop width
 
 // === LEGACY COMPATIBILITY MAPPINGS ===
 // These must be at the end after all variables are defined

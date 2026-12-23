@@ -36,7 +36,7 @@ intro_paragraph: "I help teams architect **secure, scalable software** that work
           </div>
         </dl>
         
-        <p class="location-note">Based in Melbourne, working with teams worldwide to create <strong>trustworthy</strong> technology.</p>
+        <p class="location-note">I specialize in web security.</p>
       </div>
     </section>
 
